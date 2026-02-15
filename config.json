@@ -1,0 +1,51 @@
+{
+  "budget_limits": {
+    "claude": {
+      "monthly_usd": 20,
+      "alert_threshold": 0.7,
+      "cost_per_1m_input": 3,
+      "cost_per_1m_output": 15
+    },
+    "openai": {
+      "monthly_usd": 20,
+      "alert_threshold": 0.7,
+      "cost_per_1m_input": 2.5,
+      "cost_per_1m_output": 10
+    },
+    "gemini": {
+      "monthly_usd": 0,
+      "alert_threshold": 0,
+      "cost_per_1m_input": 0.075,
+      "cost_per_1m_output": 0.3,
+      "note": "Free tier, ultra cheap"
+    }
+  },
+  "task_routing": {
+    "simple": {
+      "primary": "gemini-flash",
+      "fallback": "openai-mini",
+      "examples": ["summaries", "translations", "simple Q&A", "batch descriptions"]
+    },
+    "medium": {
+      "primary": "openai-gpt4o",
+      "fallback": "gemini-pro",
+      "examples": ["code generation", "analysis", "research"]
+    },
+    "complex": {
+      "primary": "claude-sonnet",
+      "fallback": "gemini-pro",
+      "examples": ["architecture", "critical decisions", "complex reasoning"]
+    },
+    "creative": {
+      "primary": "gemini-flash",
+      "fallback": "claude-sonnet",
+      "examples": ["content creation", "brainstorming", "ideation"]
+    }
+  },
+  "auto_switch_rules": {
+    "if_budget_above_70_percent": "prefer_gemini_for_all_simple_tasks",
+    "if_budget_above_85_percent": "gemini_only_except_critical",
+    "if_any_service_depleted": "redistribute_to_others",
+    "never_deplete_completely": true
+  }
+}
